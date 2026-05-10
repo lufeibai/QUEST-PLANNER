@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* Reference palette */
+  --color-bg-cream: #fdfbf7;
+  --color-sidebar: #f5f1eb;
+  --color-ink: #1a1a1a;
+  --color-muted: #757575;
+  --color-pastel-pink: #f8d7da;
+  --color-pastel-peach: #ffe5d4;
+  --color-pastel-lavender: #e2ddfe;
+  --color-pastel-mint: #d1f2eb;
+  --color-card-white: #ffffff;
+  /* Legacy aliases → map to light surfaces for components using var(--color-surface-*) */
+  --color-surface-0: #fdfbf7;
+  --color-surface-1: #ffffff;
+  --color-surface-2: #f5f1eb;
+  --color-surface-3: #ebe6df;
+  --color-accent: #1a1a1a;
+  --color-accent-dim: #757575;
+  --color-gold: #e8b931;
+  --color-mauve: #9b8fd9;
+  --color-danger: #e57373;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    @apply antialiased text-[var(--color-ink)] bg-[var(--color-bg-cream)];
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg-cream);
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@keyframes celebrate-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-celebrate {
+  animation: celebrate-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(26, 26, 26, 0.06),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes brand-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+.animate-brand-float {
+  animation: brand-float 4.5s ease-in-out infinite;
+}
+
+@keyframes brand-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgb(0 0 0 / 0));
+  }
+  50% {
+    filter: drop-shadow(0 3px 10px rgb(52 211 197 / 0.35));
+  }
+}
+
+.animate-brand-glow {
+  animation: brand-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes brand-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.brand-gradient-text {
+  background-image: linear-gradient(115deg, #6b5bbd 0%, #2db9a8 42%, #e8b931 78%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brand-gradient-shift 6s ease infinite;
+}
+
+@keyframes brand-bar-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scaleX(0.94);
+  }
+}
+
+.animate-brand-bar {
+  transform-origin: left center;
+  animation: brand-bar-pulse 3.5s ease-in-out infinite;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-backdrop-in {
+  animation: backdrop-in 0.28s ease forwards;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes badge-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-badge-pop {
+  animation: badge-pop 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(226 221 254 / 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgb(226 221 254 / 0);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+
+.pressable {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.pressable:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-brand-float,
+  .animate-brand-glow,
+  .brand-gradient-text,
+  .animate-brand-bar,
+  .animate-shimmer,
+  .animate-soft-pulse {
+    animation: none !important;
+  }
+
+  .brand-gradient-text {
+    background-position: 50% 50%;
+  }
+
+  .animate-modal-in,
+  .animate-backdrop-in,
+  .animate-badge-pop {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
